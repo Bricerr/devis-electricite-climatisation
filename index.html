@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Création de devis pour une entreprise d’électricité et de climatisation">
+  <title>Devis – Électricité & Climatisation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quote.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Électricité & climatisation</p>
+        <h1>Devis</h1>
+      </div>
+      <button id="print-quote" class="button secondary no-print" type="button">Imprimer / PDF</button>
+    </header>
+
+    <form id="quote-form">
+      <section class="card">
+        <h2>Votre entreprise</h2>
+        <div class="grid">
+          <label>Nom de l’entreprise<input id="company-name" type="text" autocomplete="organization"></label>
+          <label>Adresse<input id="company-address" type="text" autocomplete="street-address"></label>
+          <label>Téléphone<input id="company-phone" type="tel" autocomplete="tel"></label>
+          <label>Email<input id="company-email" type="email" autocomplete="email"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Informations du devis</h2>
+        <div class="grid three">
+          <label>Numéro<input id="quote-number" type="text"></label>
+          <label>Date<input id="quote-date" type="date"></label>
+          <label>Validité<input id="quote-validity" type="date"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Client</h2>
+        <div class="grid">
+          <label>Nom<input id="client-name" type="text" autocomplete="name"></label>
+          <label>Adresse<input id="client-address" type="text" autocomplete="street-address"></label>
+          <label>Téléphone<input id="client-phone" type="tel"></label>
+          <label>Email<input id="client-email" type="email"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Prestations</h2>
+          <button id="add-line" class="button primary no-print" type="button">Ajouter une ligne</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Désignation</th>
+                <th>Quantité</th>
+                <th>PU HT</th>
+                <th>Total HT</th>
+                <th class="no-print"></th>
+              </tr>
+            </thead>
+            <tbody id="quote-lines"></tbody>
+          </table>
+        </div>
+        <div class="totals">
+          <label>Taux de TVA (%)<input id="tax-rate" type="number" min="0" max="100" step="0.1" value="20"></label>
+          <dl>
+            <div><dt>Total HT</dt><dd id="subtotal">0,00 €</dd></div>
+            <div><dt>TVA</dt><dd id="tax">0,00 €</dd></div>
+            <div><dt>Total TTC</dt><dd id="total-ttc">0,00 €</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Notes</h2>
+        <textarea id="notes" placeholder="Conditions de paiement, remarques..."></textarea>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
